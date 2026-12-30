@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://script.google.com https://*.googleusercontent.com; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>ตรวจสอบเอกสาร</title>
+<style>body{margin:0;background:#fff;color:#1c2b33;font:17px/1.6 Sarabun,'Noto Sans Thai',sans-serif}header{background:#1f5f74;color:#fff;padding:12px 20px;font-size:15px}#m .l{max-width:460px;margin:32px auto;padding:0 20px}button{font:inherit;padding:10px 20px;border:0;border-radius:6px;background:#1f5f74;color:#fff}.b{height:6px;border-radius:3px;background:linear-gradient(90deg,#d5dee2 25%,#1f5f74 50%,#d5dee2 75%);background-size:200% 100%;animation:a 1.2s linear infinite}@keyframes a{to{background-position:-200% 0}}@media(prefers-reduced-motion:reduce){.b{animation:none}}</style></head>
+<body><header>ห้องปฏิบัติการทดสอบวัสดุ แผนกวิชาช่างก่อสร้าง วิทยาลัยเทคนิคชลบุรี</header><main id="m" aria-live="polite"></main>
+<script>
+const M=document.getElementById('m'),v=new URLSearchParams(location.search).get('v')||'';
+const say=(t,b)=>{M.innerHTML='<div class="l"><p></p></div>';M.querySelector('p').textContent=t;if(b){const x=document.createElement('button');x.textContent='ลองอีกครั้ง';x.onclick=go;M.firstChild.append(x)}};
+async function go(){say('กำลังตรวจสอบกับฐานข้อมูลของห้องปฏิบัติการ');const d=document.createElement('div');d.className='b';M.firstChild.append(d);
+  for(let i=0;i<2;i++)try{const c=new AbortController,t=setTimeout(()=>c.abort(),20000),r=await fetch('https://script.google.com/macros/s/AKfycby6TB7UqiwV9PdJ9G2BQft_2PKIzXiEsw-v9sivMfIhiOWefk-xyV1PJkf3Mz6BhX36/exec',{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:'verify',v}),signal:c.signal});const j=JSON.parse(await r.text());clearTimeout(t);if(j.ok){M.innerHTML=JSON.parse(j.r);return}}catch(e){}
+  say('ติดต่อฐานข้อมูลไม่ได้ ยังไม่ทราบว่าเอกสารถูกต้องหรือไม่ ตรวจอินเทอร์เน็ตแล้วลองอีกครั้ง',true)}
+v?go():say('สแกน QR ที่ท้ายหน้ารายงานเพื่อตรวจสอบเอกสาร');
+</script></body></html>
